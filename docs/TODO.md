@@ -67,6 +67,8 @@ are implemented; unchecked items are ideas to prioritize or complete.
 - [x] `R`: reload the current post's media.
 - [x] `F`: add or remove the current post from favorites.
 - [x] Ignore action shortcuts when focus is in a text field.
+- [x] Restore keyboard shortcuts after clicking outside the manually editable
+  tag text box.
 
 ### 7. Documentation
 

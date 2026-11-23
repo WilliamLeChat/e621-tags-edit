@@ -521,7 +521,7 @@ class App:
         self.root.bind_all("<KP_Enter>", self.handle_action_shortcut)
         self.root.bind_all("<Left>", self.handle_action_shortcut)
         self.root.bind_all("<Right>", self.handle_action_shortcut)
-        self.root.bind_all("<Button-1>", self.release_page_entry_focus, add="+")
+        self.root.bind_all("<Button-1>", self.release_text_field_focus, add="+")
 
         root.title("e621 Tag Editor")
 
@@ -805,10 +805,12 @@ class App:
             return
         return "break"
 
-    def release_page_entry_focus(self, event):
-        if event.widget is self.page_entry:
+    def release_text_field_focus(self, event):
+        if event.widget in (self.page_entry, self.preview_text):
             return
-        if self.root.focus_get() is self.page_entry:
+
+        focused_widget = self.root.focus_get()
+        if focused_widget in (self.page_entry, self.preview_text):
             self.root.focus_set()
 
     def open_fullscreen(self, event=None):
